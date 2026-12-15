@@ -6,7 +6,7 @@
 <title>You're Invited · Graduation Project 1 Discussion</title>
 <meta name="description" content="Join Ahmed Ehab, Abdallah Ashraf, Ahmed Morsi, Omar Hossam, Mark Morris and Mahmoud Samer at their Graduation Project 1 discussion. December 27, 2026 · 9:30 AM · Room GS_308.">
 <meta property="og:title" content="You're invited: Graduation Project 1 Discussion">
-<meta property="og:description" content="December 27, 2026 · 9:30 AM · Room GS_308, AASTMT">
+<meta property="og:description" content="V2I Digital Twin · December 27, 2026 · 9:30 AM · Room GS_308, AASTMT">
 <meta property="og:image" content="card.jpg">
 <meta name="theme-color" content="#0b1730">
 <link rel="icon" href="aast-logo.png">
@@ -17,7 +17,7 @@
   :root{
     --navy:#0b1730; --navy-2:#0f1f3f; --ink:#071022;
     --gold:#d4af5a; --gold-2:#f3d98b; --gold-3:#a8823a;
-    --cream:#f6efdc; --muted:#9fb0cc;
+    --cream:#f6efdc; --muted:#9fb0cc; --cyan:#5ce1ff;
     --gold-grad:linear-gradient(100deg,#a8823a 0%,#f3d98b 30%,#d4af5a 50%,#fff3c4 62%,#b8913f 100%);
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -55,7 +55,8 @@
   .greet .name{font-style:normal;font-weight:600;color:#fff;border-bottom:1px dashed rgba(243,217,139,.5);cursor:pointer}
   .by{font-family:"Cormorant Garamond",serif;font-size:1.25rem;color:var(--muted);margin-top:26px}
   .names{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:760px;margin:14px auto 0}
-  .chip{font-family:Cinzel,serif;font-size:.92rem;letter-spacing:.06em;padding:9px 16px;border:1px solid rgba(212,175,90,.45);border-radius:999px;background:rgba(15,31,63,.6);color:var(--gold-2);text-shadow:0 0 12px rgba(212,175,90,.35);cursor:pointer;transition:.3s;opacity:0;transform:translateY(14px);animation:rise .7s forwards}
+  .chip{font-family:Cinzel,serif;font-size:.92rem;letter-spacing:.06em;padding:9px 16px;border:1px solid rgba(212,175,90,.45);border-radius:999px;background:rgba(15,31,63,.6);color:var(--gold-2);text-shadow:0 0 12px rgba(212,175,90,.35);cursor:pointer;transition:background .3s,color .3s,box-shadow .3s;animation:chipIn .7s both}
+  @keyframes chipIn{from{opacity:0;transform:translateY(14px)}}
   .chip:hover{background:var(--gold);color:var(--navy);transform:translateY(-3px);box-shadow:0 8px 24px rgba(212,175,90,.35)}
   @keyframes rise{to{opacity:1;transform:none}}
   .scroll-cue{position:absolute;bottom:34px;font-size:.72rem;letter-spacing:.35em;color:var(--muted);animation:bob 2s ease-in-out infinite}
@@ -91,6 +92,30 @@
   .card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,240,200,.35),transparent 45%);mix-blend-mode:overlay;pointer-events:none}
   .hint{font-size:.78rem;color:var(--muted);margin-top:14px;letter-spacing:.1em}
 
+  /* V2I theme */
+  .project-tag{margin-top:16px;font-size:.72rem;letter-spacing:.22em;color:var(--cyan);display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid rgba(92,225,255,.35);border-radius:999px;background:rgba(92,225,255,.06)}
+  .project-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1.4s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .by small{font-size:.85rem;opacity:.7}
+  .chip.on{background:var(--gold);color:var(--navy);text-shadow:none;box-shadow:0 0 0 3px rgba(243,217,139,.25),0 8px 24px rgba(212,175,90,.35)}
+  .chip.on::before{content:"✓ "}
+  .for-line{margin-top:14px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.25rem;color:var(--gold-2);min-height:1.5em}
+  .lead{max-width:640px;margin-top:16px;color:var(--muted);line-height:1.7}
+  .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:960px;width:100%;margin-top:34px}
+  .pillar{padding:22px 16px;border:1px solid rgba(92,225,255,.25);border-radius:14px;background:linear-gradient(180deg,rgba(92,225,255,.06),rgba(7,16,34,.6));transition:.3s}
+  .pillar:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 10px 30px rgba(92,225,255,.15)}
+  .pillar .ic{font-size:1.8rem}
+  .pillar h3{font-family:Cinzel,serif;font-size:1rem;letter-spacing:.08em;color:var(--gold-2);margin:10px 0 6px}
+  .pillar p{font-size:.85rem;color:var(--muted);line-height:1.55}
+  .sim{margin-top:34px;width:min(720px,100%);border:1px solid rgba(92,225,255,.35);border-radius:14px;overflow:hidden;background:#06101f}
+  .sim canvas{display:block;width:100%;height:auto}
+  .sim-hud{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid rgba(92,225,255,.2)}
+  .sim-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .sim .btn{padding:9px 14px;font-size:.8rem}
+  .status{font-family:monospace;font-size:.82rem;letter-spacing:.08em;color:var(--cyan)}
+  .status.warn{color:#ffb347}.status.bad{color:#ff5c6c}.status.good{color:#5cffb0}
+  @media (max-width:820px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
   footer{padding:40px 20px 60px;text-align:center;color:var(--muted);font-size:.8rem;letter-spacing:.1em;position:relative;z-index:1}
 
   .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}
@@ -123,14 +148,16 @@
     <div class="flourish">✦</div>
     <h1 class="gold">Graduation<br>Project 1</h1>
     <p class="sub">DISCUSSION &amp; DEFENSE</p>
-
-    <p class="by">to stand with</p>
-    <div class="names" id="names"></div>
+    <p class="project-tag"><span class="dot"></span>V2I DIGITAL TWIN · AI ACCIDENT DETECTION &amp; PREVENTION</p>
 
     <form class="ask" id="askForm" autocomplete="off">
-      <input id="nameIn" placeholder="What's your name?" maxlength="30" aria-label="Your name">
+      <input id="nameIn" placeholder="Your name" maxlength="30" aria-label="Your name">
       <button class="btn solid" type="submit">Make it mine ✦</button>
     </form>
+
+    <p class="by">Who are you coming for? <small>(pick one or more)</small></p>
+    <div class="names" id="names"></div>
+    <p class="for-line" id="forLine"></p>
 
     <a href="#details" class="scroll-cue">SCROLL ↓</a>
   </section>
@@ -158,7 +185,33 @@
     </div>
   </section>
 
-  <!-- 3. THE CARD -->
+  <!-- 3. THE PROJECT -->
+  <section id="project">
+    <p class="eyebrow reveal">WHAT WE BUILT</p>
+    <h2 class="gold reveal">V2I Digital Twin</h2>
+    <p class="lead reveal">A live virtual copy of the road where vehicles talk to the infrastructure,
+      and AI models spot accidents, and the moments right before them, so they can be stopped.</p>
+
+    <div class="pillars">
+      <div class="pillar reveal"><div class="ic">🛰️</div><h3>Digital Twin</h3><p>A real-time virtual mirror of the road and every vehicle on it.</p></div>
+      <div class="pillar reveal"><div class="ic">📡</div><h3>V2I Link</h3><p>Vehicles and roadside infrastructure share what they see, instantly.</p></div>
+      <div class="pillar reveal"><div class="ic">🧠</div><h3>AI Detection</h3><p>Models watch the twin and flag accidents and risky situations.</p></div>
+      <div class="pillar reveal"><div class="ic">🛑</div><h3>Prevention</h3><p>Warnings reach the drivers in time to brake, before the crash.</p></div>
+    </div>
+
+    <div class="sim reveal">
+      <canvas id="simCv" width="720" height="380" aria-label="Intersection simulation"></canvas>
+      <div class="sim-hud">
+        <span id="simStatus" class="status">● TWIN ONLINE</span>
+        <div class="sim-btns">
+          <button class="btn" id="simOff">Run without AI</button>
+          <button class="btn solid" id="simOn">Run with V2I + AI</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. THE CARD -->
   <section id="card">
     <p class="eyebrow reveal">THE OFFICIAL CARD</p>
     <h2 class="gold reveal">Keep a Copy</h2>
@@ -191,24 +244,40 @@ const EVENT = {
 const $ = s => document.querySelector(s);
 const toast = msg => { const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2400); };
 
-/* ===== names, staggered ===== */
-const facts = {
-  "Ahmed Ehab":"is probably rehearsing the slides right now",
-  "Abdallah Ashraf":"has been debugging since sunrise",
-  "Ahmed Morsi":"knows every answer, ask him",
-  "Omar Hossam":"is bringing the confidence",
-  "Mark Morris":"made sure the demo actually works",
-  "Mahmoud Samer":"is counting on your applause"
-};
+/* ===== who are you coming for? (selectable team names) ===== */
+const params = new URLSearchParams(location.search);
+const chosen = new Set();
+(params.get("for")||"").split(",").map(s=>s.trim().toLowerCase()).filter(Boolean)
+  .forEach(q => TEAM.forEach(n => { if(n.toLowerCase()===q || n.split(" ")[0].toLowerCase()===q) chosen.add(n); }));
+
+function hostText(){
+  const h = TEAM.filter(n => chosen.has(n));
+  if(!h.length) return "";
+  if(h.length === TEAM.length) return "the whole team";
+  if(h.length === 1) return h[0];
+  if(h.length === 2) return h[0] + " & " + h[1];
+  const f = h.map(n => n.split(" ")[0]);
+  return f.slice(0,-1).join(", ") + " & " + f[f.length-1];
+}
+function updateHosts(){
+  document.querySelectorAll("#names .chip").forEach(c => c.classList.toggle("on", chosen.has(c.dataset.n)));
+  const h = hostText();
+  $("#forLine").textContent = h ? (h === "the whole team" ? "The whole team" : h) + " will be so happy to see you ✦" : "";
+  if(window.cardReady) renderCard();
+}
 TEAM.forEach((n,i)=>{
-  const c=document.createElement("button"); c.className="chip"; c.textContent=n;
+  const c=document.createElement("button"); c.type="button"; c.className="chip"; c.textContent=n; c.dataset.n=n;
   c.style.animationDelay=(0.6+i*0.15)+"s";
-  c.onclick=e=>{ toast(n.split(" ")[0]+" "+facts[n]+" ✦"); burst(e.clientX,e.clientY,24); };
+  c.onclick=e=>{
+    chosen.has(n) ? chosen.delete(n) : (chosen.add(n), burst(e.clientX,e.clientY,24));
+    updateHosts();
+  };
   $("#names").appendChild(c);
 });
+updateHosts();
 
 /* ===== personal greeting (?to=Name or typed) ===== */
-let guest = new URLSearchParams(location.search).get("to") || "";
+let guest = params.get("to") || "";
 function setGuest(n){
   guest = n.trim().slice(0,30);
   if(!guest) return;
@@ -259,27 +328,29 @@ $("#ics").onclick=()=>{
   toast("Saved! Reminders set for 12h and 1h before ⏰");
 };
 
-/* ===== personalized card: draw the guest's name onto the printed card ===== */
+/* ===== personalized card: guest name + who they're coming for ===== */
 const baseCard = new Image(); baseCard.src = "card.jpg";
 let cardUrl = null;
+function fitFont(c, text, start, maxW, weight){
+  let size = start;
+  do { c.font = `italic ${weight} ${size}px "Cormorant Garamond", Georgia, serif`; size -= 2; }
+  while (c.measureText(text).width > maxW && size > 24);
+}
 async function renderCard(){
   if(!baseCard.complete) { baseCard.onload = renderCard; return; }
   const cv = document.createElement("canvas");
   cv.width = baseCard.naturalWidth; cv.height = baseCard.naturalHeight;   // 1752 x 2336
   const c = cv.getContext("2d");
   c.drawImage(baseCard, 0, 0);
-  if(guest){
-    await document.fonts.load('italic 500 60px "Cormorant Garamond"').catch(()=>{});
-    const text = "Specially for " + guest;
-    let size = 64;                                   // shrink long names to fit inside the frame
-    do { c.font = `italic 600 ${size}px "Cormorant Garamond", Georgia, serif`; size -= 2; }
-    while (c.measureText(text).width > 1150 && size > 30);
+  const hosts = hostText();
+  if(guest || hosts){
+    await document.fonts.load('italic 600 60px "Cormorant Garamond"').catch(()=>{});
     c.textAlign = "center"; c.textBaseline = "middle";
     const g = c.createLinearGradient(876 - 500, 0, 876 + 500, 0);
     g.addColorStop(0, "#c9a24e"); g.addColorStop(.5, "#fff1c2"); g.addColorStop(1, "#c9a24e");
-    c.shadowColor = "rgba(212,175,90,.55)"; c.shadowBlur = 18;
-    c.fillStyle = g;
-    c.fillText(text, 876, 768);                      // the gap between the title and the laurel
+    c.shadowColor = "rgba(212,175,90,.55)"; c.shadowBlur = 18; c.fillStyle = g;
+    if(guest){ const t = "Specially for " + guest; fitFont(c, t, 64, 1150, 600); c.fillText(t, 876, 768); }   // between title and laurel
+    if(hosts){ const t = "honored guest of " + hosts; fitFont(c, t, 40, 1000, 500); c.fillText(t, 876, 2084); } // under the venue box
   }
   cv.toBlob(b => {
     if(cardUrl) URL.revokeObjectURL(cardUrl);
@@ -287,9 +358,11 @@ async function renderCard(){
     $("#tilt").style.backgroundImage = `url(${cardUrl})`;
     const dl = $("#dl");
     dl.href = cardUrl;
-    dl.download = guest ? `Invitation-${guest.replace(/[^\w؀-ۿ]+/g,"-")}.jpg` : "Graduation-Project-1-Invitation.jpg";
+    dl.download = guest ? `Invitation-${guest.replace(/[^\w\u0600-\u06FF]+/g,"-")}.jpg` : "Graduation-Project-1-Invitation.jpg";
     dl.textContent = guest ? `⬇ Download ${guest.split(" ")[0]}'s card` : "⬇ Download card";
-    $("#cardHint").textContent = guest ? "your name is on it ✦ move your mouse / tilt your phone" : "type your name at the top to put it on the card ✦";
+    $("#cardHint").textContent = guest && hosts ? "it's all yours ✦ move your mouse / tilt your phone"
+      : guest ? "pick who you're coming for at the top to add it ✦"
+      : "type your name at the top to put it on the card ✦";
   }, "image/jpeg", 0.92);
 }
 renderCard(); window.cardReady = true;
@@ -305,13 +378,87 @@ window.addEventListener("deviceorientation",e=>{ if(e.gamma==null)return; tilt(M
 const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);} }),{threshold:.15});
 document.querySelectorAll(".reveal").forEach((el,i)=>{ el.style.transitionDelay=(i%4)*0.08+"s"; io.observe(el); });
 
-/* ===== gold dust sky + confetti ===== */
+/* ===== V2I simulation: AI predicts the collision, the roadside unit warns, the car brakes ===== */
+(function(){
+  const cv=$("#simCv"), c=cv.getContext("2d"), W=720, H=380;
+  const st=$("#simStatus");
+  const AY=218, BX=330, CRASH={x:BX,y:AY};
+  const RSU={x:470,y:100};
+  let sim=null, flash=0;
+  function status(t,cls){ st.textContent=t; st.className="status "+(cls||""); }
+  function reset(ai){ sim={ai, f:0, a:{x:-30,v:3}, b:{y:-142,v:3,brake:false}, phase:"run", wave:0, done:false}; }
+  function car(x,y,w,h,col,label,v,boxCol){
+    c.save(); c.shadowColor=col; c.shadowBlur=14; c.fillStyle=col;
+    c.beginPath(); c.roundRect(x-w/2,y-h/2,w,h,5); c.fill(); c.restore();
+    c.fillStyle="rgba(255,255,255,.75)"; c.fillRect(x-w/2+(w>h?w-6:3), y-h/2+(w>h?3:h-6), w>h?3:w-6, w>h?h-6:3);
+    c.strokeStyle=boxCol; c.lineWidth=1; c.setLineDash([4,3]); c.strokeRect(x-w/2-8,y-h/2-8,w+16,h+16); c.setLineDash([]);
+    c.fillStyle=boxCol; c.font="11px monospace"; c.fillText(label+" · "+Math.round(v*18)+" km/h", x-w/2-8, y-h/2-13);
+  }
+  function scene(){
+    c.fillStyle="#06101f"; c.fillRect(0,0,W,H);
+    c.strokeStyle="rgba(92,225,255,.06)"; c.lineWidth=1;
+    for(let x=0;x<W;x+=24){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}
+    for(let y=0;y<H;y+=24){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
+    c.fillStyle="#13213b"; c.fillRect(0,160,W,90); c.fillRect(300,0,90,H);
+    c.strokeStyle="rgba(243,217,139,.5)"; c.setLineDash([14,12]); c.lineWidth=2;
+    c.beginPath(); c.moveTo(0,205); c.lineTo(300,205); c.moveTo(390,205); c.lineTo(W,205);
+    c.moveTo(345,0); c.lineTo(345,160); c.moveTo(345,250); c.lineTo(345,H); c.stroke(); c.setLineDash([]);
+    c.strokeStyle="rgba(255,255,255,.5)"; c.lineWidth=3; c.beginPath(); c.moveTo(300,152); c.lineTo(345,152); c.stroke();
+    // roadside unit
+    c.fillStyle="#5ce1ff"; c.fillRect(RSU.x-3,RSU.y,6,40); c.beginPath(); c.arc(RSU.x,RSU.y,8,0,7); c.fill();
+    c.font="11px monospace"; c.fillText("RSU · edge AI", RSU.x+14, RSU.y+4);
+    c.fillStyle="rgba(92,225,255,.6)"; c.fillText("DIGITAL TWIN · INTERSECTION 04", 12, 20);
+  }
+  function step(){
+    scene();
+    if(!sim){ car(80,AY,34,18,"#5ce1ff","car 01",3,"#5ce1ff"); car(BX,60,18,34,"#f3d98b","car 02",3,"#f3d98b"); requestAnimationFrame(step); return; }
+    const s=sim, a=s.a, b=s.b; s.f++;
+    if(!s.done){
+      a.x+=a.v;
+      if(s.ai && s.f===30){ s.phase="warn"; status("⚠ AI: COLLISION RISK · time to impact 3.0 s","warn"); }
+      if(s.ai && s.f===45){ b.brake=true; status("📡 RSU → car 02: BRAKE NOW","warn"); }
+      if(b.brake){ b.v=Math.max(0,b.v-9/280); }
+      b.y+=b.v;
+      if(s.phase==="warn"){
+        s.wave=(s.wave+2)%120;
+        c.strokeStyle="rgba(255,179,71,.8)"; c.setLineDash([6,6]); c.lineWidth=2;
+        c.beginPath(); c.moveTo(a.x,AY); c.lineTo(CRASH.x+40,AY); c.moveTo(BX,b.y); c.lineTo(BX,CRASH.y+30); c.stroke(); c.setLineDash([]);
+        c.strokeStyle="rgba(255,92,108,.9)"; c.beginPath(); c.arc(CRASH.x,CRASH.y,16+Math.sin(s.f/5)*4,0,7); c.stroke();
+        c.strokeStyle="rgba(92,225,255,"+(1-s.wave/120)+")"; c.beginPath(); c.arc(RSU.x,RSU.y,s.wave*2,0,7); c.stroke();
+        c.strokeStyle="rgba(92,225,255,.7)"; c.beginPath(); c.moveTo(RSU.x,RSU.y); c.lineTo(BX,b.y); c.stroke();
+      }
+      if(!s.ai && Math.abs(a.x-BX)<26 && Math.abs(b.y-AY)<26){ s.done=true; flash=1; status("💥 COLLISION · nobody saw it coming","bad"); }
+      if(s.ai && a.x>BX+60 && s.phase==="warn"){ s.phase="ok"; status("✓ ACCIDENT PREVENTED","good"); }
+      if(s.ai && a.x>W+40){ s.done=true; }
+    }
+    car(a.x,AY,34,18,"#5ce1ff","car 01",s.done&&!s.ai?0:a.v,"#5ce1ff");
+    car(BX,b.y,18,34,"#f3d98b","car 02",s.done&&!s.ai?0:b.v,b.brake?"#ffb347":"#f3d98b");
+    if(flash>0){ c.fillStyle="rgba(255,92,108,"+flash*.5+")"; c.fillRect(0,0,W,H); flash-=.02; }
+    requestAnimationFrame(step);
+  }
+  $("#simOff").onclick=()=>{ reset(false); status("● RUNNING · AI OFF",""); };
+  $("#simOn").onclick=()=>{ reset(true); status("● RUNNING · V2I + AI ON",""); };
+  requestAnimationFrame(step);
+})();
+
+/* ===== background: a living digital twin of the city's roads ===== */
 const cv=$("#sky"), cx=cv.getContext("2d"); let W,H,dpr=Math.min(2,devicePixelRatio||1);
-function size(){ W=cv.width=innerWidth*dpr; H=cv.height=innerHeight*dpr; cv.style.width=innerWidth+"px"; cv.style.height=innerHeight+"px"; }
+let roadsH=[], roadsV=[], rsus=[], cars=[];
+function size(){
+  W=cv.width=innerWidth*dpr; H=cv.height=innerHeight*dpr; cv.style.width=innerWidth+"px"; cv.style.height=innerHeight+"px";
+  const gx=230*dpr, gy=190*dpr;
+  roadsH=[]; for(let y=gy*.6;y<H;y+=gy) roadsH.push(y);
+  roadsV=[]; for(let x=gx*.5;x<W;x+=gx) roadsV.push(x);
+  rsus=[]; roadsH.forEach((y,i)=>roadsV.forEach((x,j)=>{ if((i+j)%3===0) rsus.push({x,y,p:Math.random()*100}); }));
+  cars=Array.from({length:Math.round(innerWidth/45)},newCar);
+}
+function newCar(){
+  const h=Math.random()<.5, list=h?roadsH:roadsV, lane=list[Math.floor(Math.random()*list.length)]||0, dir=Math.random()<.5?1:-1;
+  return {h,lane:lane+dir*5*dpr,dir,pos:Math.random()*(h?W:H),v:(Math.random()*.8+.6)*dpr,col:Math.random()<.5?"#5ce1ff":"#f3d98b"};
+}
 size(); addEventListener("resize",size);
-const dust=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,s:Math.random()*.00025+.00005,p:Math.random()*6.28}));
 let parts=[];
-const COLORS=["#f3d98b","#d4af5a","#fff3c4","#a8823a","#ffffff"];
+const COLORS=["#f3d98b","#d4af5a","#fff3c4","#5ce1ff","#ffffff"];
 function burst(x,y,n){
   for(let i=0;i<n;i++){ const a=Math.random()*6.28, v=Math.random()*9+3;
     parts.push({x:x*dpr,y:y*dpr,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,life:1,rot:Math.random()*6,vr:(Math.random()-.5)*.3,w:Math.random()*6+4,c:COLORS[i%COLORS.length],cap:Math.random()<.12}); }
@@ -319,8 +466,24 @@ function burst(x,y,n){
 addEventListener("pointermove",e=>{ if(Math.random()<.35) parts.push({x:e.clientX*dpr,y:e.clientY*dpr,vx:(Math.random()-.5)*1.5,vy:Math.random()*1.5,life:.7,rot:0,vr:0,w:2.5,c:"#f3d98b",spark:true}); });
 function frame(t){
   cx.clearRect(0,0,W,H);
-  for(const d of dust){ d.y-=d.s; if(d.y<0)d.y=1; const a=.35+.35*Math.sin(t/900+d.p);
-    cx.globalAlpha=a; cx.fillStyle="#f3d98b"; cx.beginPath(); cx.arc(d.x*W,d.y*H,d.r*dpr,0,6.28); cx.fill(); }
+  cx.lineWidth=1*dpr; cx.strokeStyle="rgba(92,225,255,.07)";
+  roadsH.forEach(y=>{cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke();});
+  roadsV.forEach(x=>{cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke();});
+  for(const r of rsus){
+    r.p=(r.p+.4)%100;
+    cx.strokeStyle=`rgba(92,225,255,${.18*(1-r.p/100)})`; cx.beginPath(); cx.arc(r.x,r.y,r.p*.9*dpr,0,6.28); cx.stroke();
+    cx.fillStyle="rgba(92,225,255,.35)"; cx.beginPath(); cx.arc(r.x,r.y,2.5*dpr,0,6.28); cx.fill();
+  }
+  for(const k of cars){
+    k.pos+=k.v*k.dir; const lim=k.h?W:H;
+    if(k.pos<-20) k.pos=lim+20; if(k.pos>lim+20) k.pos=-20;
+    const x=k.h?k.pos:k.lane, y=k.h?k.lane:k.pos;
+    for(const r of rsus){ const d=Math.hypot(r.x-x,r.y-y); if(d<70*dpr){ cx.strokeStyle=`rgba(92,225,255,${.25*(1-d/(70*dpr))})`; cx.beginPath(); cx.moveTo(r.x,r.y); cx.lineTo(x,y); cx.stroke(); } }
+    const tx=k.h?-k.dir*14*dpr:0, ty=k.h?0:-k.dir*14*dpr;
+    const g=cx.createLinearGradient(x,y,x+tx,y+ty); g.addColorStop(0,k.col); g.addColorStop(1,"transparent");
+    cx.globalAlpha=.55; cx.strokeStyle=g; cx.lineWidth=2*dpr; cx.beginPath(); cx.moveTo(x,y); cx.lineTo(x+tx,y+ty); cx.stroke();
+    cx.fillStyle=k.col; cx.beginPath(); cx.arc(x,y,1.8*dpr,0,6.28); cx.fill(); cx.globalAlpha=1; cx.lineWidth=1*dpr;
+  }
   parts=parts.filter(p=>p.life>0);
   for(const p of parts){
     p.x+=p.vx*dpr; p.y+=p.vy*dpr; p.vy+=p.spark?.02:.25; p.vx*=.98; p.rot+=p.vr; p.life-=p.spark?.03:.008;
