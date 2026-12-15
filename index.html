@@ -91,29 +91,6 @@
   .card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,240,200,.35),transparent 45%);mix-blend-mode:overlay;pointer-events:none}
   .hint{font-size:.78rem;color:var(--muted);margin-top:14px;letter-spacing:.1em}
 
-  /* RSVP */
-  .rsvp{max-width:560px;width:100%;margin-top:28px;padding:30px 24px;border:1px solid rgba(212,175,90,.45);background:rgba(7,16,34,.6);border-radius:14px}
-  .q{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--gold-2)}
-  .choices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;position:relative;min-height:52px}
-  .choices .btn{min-width:130px;justify-content:center}
-  .choices .btn.on{background:var(--gold);color:var(--navy)}
-  #noBtn{transition:transform .25s}
-  .extra{margin-top:22px;display:none;text-align:left}
-  .extra.show{display:block;animation:rise .5s forwards}
-  .extra label{display:block;font-size:.78rem;letter-spacing:.2em;color:var(--gold);margin:14px 0 6px}
-  .extra textarea{width:100%;min-height:80px;background:rgba(15,31,63,.7);border:1px solid rgba(212,175,90,.4);color:var(--cream);padding:12px;border-radius:10px;font:inherit;resize:vertical;outline:none}
-  .stepper{display:flex;align-items:center;gap:14px}
-  .stepper button{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold-2);font-size:1.2rem;cursor:pointer}
-  .stepper span{font-family:Cinzel,serif;font-size:1.4rem;min-width:24px;text-align:center}
-  .vibes{display:flex;gap:8px;flex-wrap:wrap}
-  .vibes button{background:rgba(15,31,63,.7);border:1px solid rgba(212,175,90,.35);color:var(--cream);padding:8px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.85rem;transition:.2s}
-  .vibes button.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
-  .result{margin-top:20px;font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:var(--gold-2);min-height:1.5em}
-
-  /* wall of wishes */
-  .wall{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:760px;margin-top:22px}
-  .wish{background:rgba(243,217,139,.08);border:1px solid rgba(212,175,90,.3);padding:10px 14px;border-radius:12px;font-family:"Cormorant Garamond",serif;font-size:1.1rem;animation:rise .5s forwards;opacity:0}
-
   footer{padding:40px 20px 60px;text-align:center;color:var(--muted);font-size:.8rem;letter-spacing:.1em;position:relative;z-index:1}
 
   .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}
@@ -178,7 +155,6 @@
     <div class="actions reveal">
       <a class="btn solid" id="gcal" target="_blank" rel="noopener">📅 Google Calendar</a>
       <button class="btn" id="ics">🗓️ Apple / Outlook (.ics)</button>
-      <button class="btn" id="share">🔗 Share invite</button>
     </div>
   </section>
 
@@ -187,46 +163,10 @@
     <p class="eyebrow reveal">THE OFFICIAL CARD</p>
     <h2 class="gold reveal">Keep a Copy</h2>
     <div class="card-wrap reveal"><div class="card" id="tilt" role="img" aria-label="Printed invitation card"></div></div>
-    <p class="hint">move your mouse / tilt your phone</p>
-    <div class="actions"><a class="btn" href="card.jpg" download="Graduation-Project-1-Invitation.jpg">⬇ Download card</a></div>
+    <p class="hint" id="cardHint">move your mouse / tilt your phone</p>
+    <div class="actions"><a class="btn solid" id="dl" href="card.jpg" download="Graduation-Project-1-Invitation.jpg">⬇ Download card</a></div>
   </section>
 
-  <!-- 4. RSVP -->
-  <section id="rsvp">
-    <p class="eyebrow reveal">R · S · V · P</p>
-    <h2 class="gold reveal">Will You Be There?</h2>
-    <div class="rsvp reveal">
-      <p class="q" id="rsvpQ">Can we count on you?</p>
-      <div class="choices">
-        <button class="btn" data-a="yes">Wouldn't miss it 🎓</button>
-        <button class="btn" data-a="maybe">I'll try 🤞</button>
-        <button class="btn" id="noBtn" data-a="no">Can't make it</button>
-      </div>
-
-      <div class="extra" id="extra">
-        <label>BRINGING ANYONE?</label>
-        <div class="stepper"><button type="button" id="minus">−</button><span id="plus1">0</span><button type="button" id="plus">+</button></div>
-
-        <label>YOU'LL BE THE…</label>
-        <div class="vibes" id="vibes">
-          <button type="button">📸 Photographer</button>
-          <button type="button">📣 Loudest cheerer</button>
-          <button type="button">🤓 Tough question asker</button>
-          <button type="button">🍫 Snack provider</button>
-          <button type="button">💐 Flower bringer</button>
-        </div>
-
-        <label>A WORD OF LUCK FOR THE TEAM</label>
-        <textarea id="wishIn" maxlength="160" placeholder="Good luck guys, you've got this!"></textarea>
-
-        <div class="actions" style="justify-content:flex-start">
-          <button class="btn solid" id="send">Send my RSVP ✦</button>
-        </div>
-      </div>
-      <p class="result" id="result"></p>
-    </div>
-    <div class="wall" id="wall"></div>
-  </section>
 </main>
 
 <footer>
@@ -248,10 +188,6 @@ const EVENT = {
   where: "Room GS_308, AASTMT (CCIT)",
   details: "Come support " + TEAM.join(", ") + " at their Graduation Project 1 presentation & defense!"
 };
-// Put a number like "201xxxxxxxxx" here to send RSVPs straight to one person on WhatsApp.
-// Left empty, WhatsApp opens and the guest picks who to send it to.
-const WHATSAPP_NUMBER = "";
-
 const $ = s => document.querySelector(s);
 const toast = msg => { const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2400); };
 
@@ -283,7 +219,7 @@ function setGuest(n){
   s.onclick=()=>{$("#askForm").style.display="flex";$("#nameIn").focus();};
   g.append(s, ", you are cordially invited");
   $("#askForm").style.display="none";
-  $("#rsvpQ").textContent = guest + ", can we count on you?";
+  if(window.cardReady) renderCard();
 }
 if(guest) setGuest(guest);
 $("#askForm").onsubmit=e=>{e.preventDefault(); const v=$("#nameIn").value; if(v.trim()){setGuest(v); const r=$("#greet").getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2,50);} };
@@ -324,13 +260,40 @@ $("#ics").onclick=()=>{
   toast("Saved! Reminders set for 12h and 1h before ⏰");
 };
 
-/* ===== share ===== */
-$("#share").onclick=async()=>{
-  const url=location.href.split("?")[0];
-  const data={title:"You're invited!",text:"Come to our Graduation Project 1 discussion: Dec 27, 9:30 AM, Room GS_308 🎓",url};
-  if(navigator.share){ try{await navigator.share(data);}catch(e){} }
-  else { await navigator.clipboard.writeText(data.text+" "+url); toast("Link copied 📋"); }
-};
+/* ===== personalized card: draw the guest's name onto the printed card ===== */
+const baseCard = new Image(); baseCard.src = "card.jpg";
+let cardUrl = null;
+async function renderCard(){
+  if(!baseCard.complete) { baseCard.onload = renderCard; return; }
+  const cv = document.createElement("canvas");
+  cv.width = baseCard.naturalWidth; cv.height = baseCard.naturalHeight;   // 1752 x 2336
+  const c = cv.getContext("2d");
+  c.drawImage(baseCard, 0, 0);
+  if(guest){
+    await document.fonts.load('italic 500 60px "Cormorant Garamond"').catch(()=>{});
+    const text = "Specially for " + guest;
+    let size = 64;                                   // shrink long names to fit inside the frame
+    do { c.font = `italic 600 ${size}px "Cormorant Garamond", Georgia, serif`; size -= 2; }
+    while (c.measureText(text).width > 1150 && size > 30);
+    c.textAlign = "center"; c.textBaseline = "middle";
+    const g = c.createLinearGradient(876 - 500, 0, 876 + 500, 0);
+    g.addColorStop(0, "#c9a24e"); g.addColorStop(.5, "#fff1c2"); g.addColorStop(1, "#c9a24e");
+    c.shadowColor = "rgba(212,175,90,.55)"; c.shadowBlur = 18;
+    c.fillStyle = g;
+    c.fillText(text, 876, 768);                      // the gap between the title and the laurel
+  }
+  cv.toBlob(b => {
+    if(cardUrl) URL.revokeObjectURL(cardUrl);
+    cardUrl = URL.createObjectURL(b);
+    $("#tilt").style.backgroundImage = `url(${cardUrl})`;
+    const dl = $("#dl");
+    dl.href = cardUrl;
+    dl.download = guest ? `Invitation-${guest.replace(/[^\w؀-ۿ]+/g,"-")}.jpg` : "Graduation-Project-1-Invitation.jpg";
+    dl.textContent = guest ? `⬇ Download ${guest.split(" ")[0]}'s card` : "⬇ Download card";
+    $("#cardHint").textContent = guest ? "your name is on it ✦ move your mouse / tilt your phone" : "type your name at the top to put it on the card ✦";
+  }, "image/jpeg", 0.92);
+}
+renderCard(); window.cardReady = true;
 
 /* ===== tilt card ===== */
 const card=$("#tilt");
@@ -338,48 +301,6 @@ function tilt(x,y){ card.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}de
 card.parentElement.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(); tilt((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5);});
 card.parentElement.addEventListener("pointerleave",()=>tilt(0,0));
 window.addEventListener("deviceorientation",e=>{ if(e.gamma==null)return; tilt(Math.max(-.5,Math.min(.5,e.gamma/60)),Math.max(-.5,Math.min(.5,(e.beta-45)/60))); });
-
-/* ===== RSVP ===== */
-let answer=null, plus=0, vibes=new Set();
-const noBtn=$("#noBtn"); let dodges=0;
-const dodgeLines=["Are you sure? 🥺","Think again…","The team is watching 👀","Okay okay, you can click it now"];
-function dodge(){
-  if(dodges>=3) return;
-  dodges++;
-  noBtn.style.transform=`translate(${(Math.random()-.5)*160}px,${(Math.random()-.5)*50}px)`;
-  noBtn.textContent=dodgeLines[dodges-1];
-  if(dodges===3) setTimeout(()=>{noBtn.style.transform="";noBtn.textContent=dodgeLines[3];},700);
-}
-noBtn.addEventListener("pointerenter",dodge);
-
-document.querySelectorAll(".choices .btn").forEach(b=>b.onclick=e=>{
-  if(b===noBtn && dodges<3){ dodge(); return; }
-  document.querySelectorAll(".choices .btn").forEach(x=>x.classList.remove("on"));
-  b.classList.add("on"); answer=b.dataset.a;
-  $("#extra").classList.add("show");
-  if(answer==="yes") burst(e.clientX,e.clientY,80);
-  $("#result").textContent = {yes:"Yesss! We'll save you a seat ✦",maybe:"We'll keep our fingers crossed 🤞",no:"We'll miss you! Leave us a wish below 💛"}[answer];
-});
-$("#plus").onclick=()=>{ if(plus<5){plus++; $("#plus1").textContent=plus;} else toast("Room GS_308 isn't that big 😅"); };
-$("#minus").onclick=()=>{ if(plus>0){plus--; $("#plus1").textContent=plus;} };
-$("#vibes").querySelectorAll("button").forEach(v=>v.onclick=()=>{ v.classList.toggle("on"); v.classList.contains("on")?vibes.add(v.textContent):vibes.delete(v.textContent); });
-
-function addWish(w){ const d=document.createElement("div"); d.className="wish"; d.textContent="“"+w.text+"” — "+w.who; $("#wall").prepend(d); }
-JSON.parse(localStorage.getItem("wishes")||"[]").forEach(addWish);
-
-$("#send").onclick=e=>{
-  if(!guest){ const n=prompt("What's your name?"); if(!n) return; setGuest(n); }
-  const wish=$("#wishIn").value.trim();
-  const label={yes:"✅ I'm coming!",maybe:"🤞 Maybe",no:"❌ Can't make it"}[answer];
-  let msg=`🎓 RSVP: Graduation Project 1 Discussion\n\nName: ${guest}\nAnswer: ${label}`;
-  if(answer!=="no" && plus) msg+=`\nBringing: +${plus}`;
-  if(vibes.size) msg+=`\nRole: ${[...vibes].join(", ")}`;
-  if(wish) msg+=`\nMessage: ${wish}`;
-  if(wish){ const w={who:guest,text:wish}; const all=JSON.parse(localStorage.getItem("wishes")||"[]"); all.unshift(w); localStorage.setItem("wishes",JSON.stringify(all.slice(0,20))); addWish(w); }
-  burst(e.clientX,e.clientY,120);
-  $("#result").textContent = answer==="no" ? "Thanks for letting us know 💛" : "See you on the 27th, "+guest+"! 🎓";
-  setTimeout(()=>window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank"),600);
-};
 
 /* ===== reveal on scroll ===== */
 const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);} }),{threshold:.15});
