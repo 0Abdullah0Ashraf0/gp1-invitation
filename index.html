@@ -208,11 +208,10 @@ TEAM.forEach((n,i)=>{
 });
 
 /* ===== personal greeting (?to=Name or typed) ===== */
-let guest = new URLSearchParams(location.search).get("to") || localStorage.getItem("guestName") || "";
+let guest = new URLSearchParams(location.search).get("to") || "";
 function setGuest(n){
   guest = n.trim().slice(0,30);
   if(!guest) return;
-  localStorage.setItem("guestName",guest);
   const g=$("#greet"); g.textContent="";
   g.append("Dear ");
   const s=document.createElement("span"); s.className="name"; s.textContent=guest; s.title="Change name";
