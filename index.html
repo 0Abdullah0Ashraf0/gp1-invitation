@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<title>You're Invited · Graduation Project 1 Discussion</title>
+<meta name="description" content="Join Ahmed Ehab, Abdallah Ashraf, Ahmed Morsi, Omar Hossam, Mark Morris and Mahmoud Samer at their Graduation Project 1 discussion. December 27, 2026 · 9:30 AM · Room GS_308.">
+<meta property="og:title" content="You're invited: Graduation Project 1 Discussion">
+<meta property="og:description" content="December 27, 2026 · 9:30 AM · Room GS_308, AASTMT">
+<meta property="og:image" content="card.jpg">
+<meta name="theme-color" content="#0b1730">
+<link rel="icon" href="aast-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b1730; --navy-2:#0f1f3f; --ink:#071022;
+    --gold:#d4af5a; --gold-2:#f3d98b; --gold-3:#a8823a;
+    --cream:#f6efdc; --muted:#9fb0cc;
+    --gold-grad:linear-gradient(100deg,#a8823a 0%,#f3d98b 30%,#d4af5a 50%,#fff3c4 62%,#b8913f 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Montserrat,system-ui,sans-serif;color:var(--cream);
+    background:radial-gradient(1200px 800px at 50% -10%,#1a2d57 0%,var(--navy) 45%,var(--ink) 100%) fixed;
+    min-height:100vh;overflow-x:hidden;
+  }
+  #sky{position:fixed;inset:0;pointer-events:none;z-index:0}
+  main{position:relative;z-index:1}
+  section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 22px;text-align:center;position:relative}
+
+  /* art-deco frame borrowed from the printed card */
+  .frame{position:fixed;inset:14px;border:1px solid rgba(212,175,90,.35);pointer-events:none;z-index:2}
+  .frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(212,175,90,.18)}
+  .frame i{position:absolute;width:14px;height:14px;border:1px solid var(--gold);transform:rotate(45deg);background:var(--navy)}
+  .frame i:nth-child(1){left:-8px;top:50%}.frame i:nth-child(2){right:-8px;top:50%}
+  .frame i:nth-child(3){top:-8px;left:50%}.frame i:nth-child(4){bottom:-8px;left:50%}
+
+  .gold{background:var(--gold-grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+  .eyebrow{font-family:Cinzel,serif;letter-spacing:.45em;font-size:.8rem;color:var(--gold)}
+  .flourish{display:flex;align-items:center;gap:14px;justify-content:center;margin:18px 0;color:var(--gold)}
+  .flourish::before,.flourish::after{content:"";height:1px;width:min(120px,22vw);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+  /* HERO */
+  .logos{display:flex;gap:26px;align-items:center;justify-content:center;margin-bottom:26px}
+  .logos img{height:86px;filter:drop-shadow(0 6px 18px rgba(212,175,90,.35));transition:transform .6s}
+  .logos img:hover{transform:rotate(-8deg) scale(1.08)}
+  .logos .sep{width:1px;height:60px;background:linear-gradient(transparent,var(--gold),transparent)}
+  h1{font-family:Cinzel,serif;font-weight:900;font-size:clamp(2.3rem,7vw,5rem);line-height:1.05;letter-spacing:.02em}
+  .sub{font-family:Cinzel,serif;font-size:clamp(1.05rem,3vw,1.7rem);letter-spacing:.18em;margin-top:10px;color:var(--cream)}
+  .greet{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.3rem,3.4vw,2rem);color:var(--gold-2);min-height:1.4em}
+  .greet .name{font-style:normal;font-weight:600;color:#fff;border-bottom:1px dashed rgba(243,217,139,.5);cursor:pointer}
+  .by{font-family:"Cormorant Garamond",serif;font-size:1.25rem;color:var(--muted);margin-top:26px}
+  .names{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:760px;margin:14px auto 0}
+  .chip{font-family:Cinzel,serif;font-size:.92rem;letter-spacing:.06em;padding:9px 16px;border:1px solid rgba(212,175,90,.45);border-radius:999px;background:rgba(15,31,63,.6);cursor:pointer;transition:.3s;opacity:0;transform:translateY(14px);animation:rise .7s forwards}
+  .chip:hover{background:var(--gold);color:var(--navy);transform:translateY(-3px);box-shadow:0 8px 24px rgba(212,175,90,.35)}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .scroll-cue{position:absolute;bottom:34px;font-size:.72rem;letter-spacing:.35em;color:var(--muted);animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(8px)}}
+
+  /* name prompt */
+  .ask{margin-top:24px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .ask input{background:rgba(7,16,34,.7);border:1px solid rgba(212,175,90,.5);color:var(--cream);padding:12px 16px;border-radius:10px;font:inherit;width:min(260px,70vw);outline:none}
+  .ask input:focus{border-color:var(--gold-2);box-shadow:0 0 0 3px rgba(212,175,90,.2)}
+
+  .btn{font-family:Montserrat,sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.06em;padding:12px 20px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--gold-2);cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+  .btn:hover{background:rgba(212,175,90,.12);transform:translateY(-2px)}
+  .btn.solid{background:var(--gold-grad);background-size:200% auto;color:var(--navy);border:none;animation:shine 6s linear infinite}
+  .btn.solid:hover{box-shadow:0 10px 30px rgba(212,175,90,.4)}
+
+  /* DETAILS */
+  h2{font-family:Cinzel,serif;font-size:clamp(1.6rem,4.5vw,2.6rem);font-weight:700;letter-spacing:.06em}
+  .details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:900px;width:100%;margin-top:34px}
+  .tile{position:relative;padding:26px 18px;border:1px solid rgba(212,175,90,.45);background:linear-gradient(180deg,rgba(26,45,87,.55),rgba(7,16,34,.65));clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+  .tile .k{font-family:Montserrat;font-weight:600;font-size:.75rem;letter-spacing:.3em;color:var(--gold)}
+  .tile .v{font-family:Cinzel,serif;font-size:clamp(1.2rem,2.6vw,1.6rem);margin-top:8px;color:#fff}
+  .tile .s{font-size:.82rem;color:var(--muted);margin-top:4px}
+
+  .countdown{display:flex;gap:clamp(10px,3vw,26px);margin-top:40px;justify-content:center}
+  .unit{min-width:clamp(64px,18vw,104px)}
+  .unit .n{font-family:Cinzel,serif;font-size:clamp(2rem,7vw,3.6rem);font-weight:700;display:block}
+  .unit .l{font-size:.68rem;letter-spacing:.3em;color:var(--muted)}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+
+  /* CARD */
+  .card-wrap{perspective:1200px;margin-top:30px}
+  .card{width:min(380px,80vw);aspect-ratio:1752/2336;border-radius:6px;background:url(card.jpg) center/cover;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(212,175,90,.3);transform-style:preserve-3d;transition:transform .15s ease-out;position:relative;overflow:hidden}
+  .card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,240,200,.35),transparent 45%);mix-blend-mode:overlay;pointer-events:none}
+  .hint{font-size:.78rem;color:var(--muted);margin-top:14px;letter-spacing:.1em}
+
+  /* RSVP */
+  .rsvp{max-width:560px;width:100%;margin-top:28px;padding:30px 24px;border:1px solid rgba(212,175,90,.45);background:rgba(7,16,34,.6);border-radius:14px}
+  .q{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--gold-2)}
+  .choices{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;position:relative;min-height:52px}
+  .choices .btn{min-width:130px;justify-content:center}
+  .choices .btn.on{background:var(--gold);color:var(--navy)}
+  #noBtn{transition:transform .25s}
+  .extra{margin-top:22px;display:none;text-align:left}
+  .extra.show{display:block;animation:rise .5s forwards}
+  .extra label{display:block;font-size:.78rem;letter-spacing:.2em;color:var(--gold);margin:14px 0 6px}
+  .extra textarea{width:100%;min-height:80px;background:rgba(15,31,63,.7);border:1px solid rgba(212,175,90,.4);color:var(--cream);padding:12px;border-radius:10px;font:inherit;resize:vertical;outline:none}
+  .stepper{display:flex;align-items:center;gap:14px}
+  .stepper button{width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold-2);font-size:1.2rem;cursor:pointer}
+  .stepper span{font-family:Cinzel,serif;font-size:1.4rem;min-width:24px;text-align:center}
+  .vibes{display:flex;gap:8px;flex-wrap:wrap}
+  .vibes button{background:rgba(15,31,63,.7);border:1px solid rgba(212,175,90,.35);color:var(--cream);padding:8px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.85rem;transition:.2s}
+  .vibes button.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+  .result{margin-top:20px;font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:var(--gold-2);min-height:1.5em}
+
+  /* wall of wishes */
+  .wall{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:760px;margin-top:22px}
+  .wish{background:rgba(243,217,139,.08);border:1px solid rgba(212,175,90,.3);padding:10px 14px;border-radius:12px;font-family:"Cormorant Garamond",serif;font-size:1.1rem;animation:rise .5s forwards;opacity:0}
+
+  footer{padding:40px 20px 60px;text-align:center;color:var(--muted);font-size:.8rem;letter-spacing:.1em;position:relative;z-index:1}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);background:var(--gold);color:var(--navy);padding:12px 20px;border-radius:10px;font-weight:600;z-index:50;transition:transform .4s;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .toast.show{transform:translate(-50%,0)}
+
+  @media (max-width:720px){
+    .details{grid-template-columns:1fr}
+    .logos img{height:64px}
+    .frame{inset:8px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="frame"><i></i><i></i><i></i><i></i></div>
+
+<main>
+  <!-- 1. HERO -->
+  <section id="hero">
+    <div class="logos">
+      <img src="aast-logo.png" alt="AASTMT logo">
+      <span class="sep"></span>
+      <img src="ccit-logo.png" alt="CCIT logo">
+    </div>
+    <p class="greet" id="greet">You are cordially invited</p>
+    <div class="flourish">✦</div>
+    <h1 class="gold">Graduation<br>Project 1</h1>
+    <p class="sub">DISCUSSION &amp; DEFENSE</p>
+
+    <p class="by">to stand with</p>
+    <div class="names" id="names"></div>
+
+    <form class="ask" id="askForm" autocomplete="off">
+      <input id="nameIn" placeholder="What's your name?" maxlength="30" aria-label="Your name">
+      <button class="btn solid" type="submit">Make it mine ✦</button>
+    </form>
+
+    <a href="#details" class="scroll-cue">SCROLL ↓</a>
+  </section>
+
+  <!-- 2. DETAILS + COUNTDOWN -->
+  <section id="details">
+    <p class="eyebrow reveal">SAVE THE DATE</p>
+    <h2 class="gold reveal">The Big Day</h2>
+    <div class="details">
+      <div class="tile reveal"><div class="k">DATE</div><div class="v">Dec 27, 2026</div><div class="s">Sunday</div></div>
+      <div class="tile reveal"><div class="k">TIME</div><div class="v">9:30 AM</div><div class="s">Cairo time · come early!</div></div>
+      <div class="tile reveal"><div class="k">VENUE</div><div class="v">Room GS_308</div><div class="s">AASTMT · CCIT</div></div>
+    </div>
+
+    <div class="countdown reveal" id="countdown">
+      <div class="unit"><span class="n gold" id="cd-d">00</span><span class="l">DAYS</span></div>
+      <div class="unit"><span class="n gold" id="cd-h">00</span><span class="l">HOURS</span></div>
+      <div class="unit"><span class="n gold" id="cd-m">00</span><span class="l">MINUTES</span></div>
+      <div class="unit"><span class="n gold" id="cd-s">00</span><span class="l">SECONDS</span></div>
+    </div>
+
+    <div class="actions reveal">
+      <a class="btn solid" id="gcal" target="_blank" rel="noopener">📅 Google Calendar</a>
+      <button class="btn" id="ics">🗓️ Apple / Outlook (.ics)</button>
+      <button class="btn" id="share">🔗 Share invite</button>
+    </div>
+  </section>
+
+  <!-- 3. THE CARD -->
+  <section id="card">
+    <p class="eyebrow reveal">THE OFFICIAL CARD</p>
+    <h2 class="gold reveal">Keep a Copy</h2>
+    <div class="card-wrap reveal"><div class="card" id="tilt" role="img" aria-label="Printed invitation card"></div></div>
+    <p class="hint">move your mouse / tilt your phone</p>
+    <div class="actions"><a class="btn" href="card.jpg" download="Graduation-Project-1-Invitation.jpg">⬇ Download card</a></div>
+  </section>
+
+  <!-- 4. RSVP -->
+  <section id="rsvp">
+    <p class="eyebrow reveal">R · S · V · P</p>
+    <h2 class="gold reveal">Will You Be There?</h2>
+    <div class="rsvp reveal">
+      <p class="q" id="rsvpQ">Can we count on you?</p>
+      <div class="choices">
+        <button class="btn" data-a="yes">Wouldn't miss it 🎓</button>
+        <button class="btn" data-a="maybe">I'll try 🤞</button>
+        <button class="btn" id="noBtn" data-a="no">Can't make it</button>
+      </div>
+
+      <div class="extra" id="extra">
+        <label>BRINGING ANYONE?</label>
+        <div class="stepper"><button type="button" id="minus">−</button><span id="plus1">0</span><button type="button" id="plus">+</button></div>
+
+        <label>YOU'LL BE THE…</label>
+        <div class="vibes" id="vibes">
+          <button type="button">📸 Photographer</button>
+          <button type="button">📣 Loudest cheerer</button>
+          <button type="button">🤓 Tough question asker</button>
+          <button type="button">🍫 Snack provider</button>
+          <button type="button">💐 Flower bringer</button>
+        </div>
+
+        <label>A WORD OF LUCK FOR THE TEAM</label>
+        <textarea id="wishIn" maxlength="160" placeholder="Good luck guys, you've got this!"></textarea>
+
+        <div class="actions" style="justify-content:flex-start">
+          <button class="btn solid" id="send">Send my RSVP ✦</button>
+        </div>
+      </div>
+      <p class="result" id="result"></p>
+    </div>
+    <div class="wall" id="wall"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="flourish">✦</div>
+  ARAB ACADEMY FOR SCIENCE, TECHNOLOGY &amp; MARITIME TRANSPORT<br>
+  COLLEGE OF COMPUTING &amp; INFORMATION TECHNOLOGY<br><br>
+  Made with ♥ by the team · 2026
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== settings ===== */
+const TEAM = ["Ahmed Ehab","Abdallah Ashraf","Ahmed Morsi","Omar Hossam","Mark Morris","Mahmoud Samer"];
+const EVENT = {
+  title: "Graduation Project 1 Discussion",
+  start: new Date("2026-12-27T09:30:00+02:00"),   // Cairo, UTC+2 in December
+  end:   new Date("2026-12-27T12:00:00+02:00"),
+  where: "Room GS_308, AASTMT (CCIT)",
+  details: "Come support " + TEAM.join(", ") + " at their Graduation Project 1 presentation & defense!"
+};
+// Put a number like "201xxxxxxxxx" here to send RSVPs straight to one person on WhatsApp.
+// Left empty, WhatsApp opens and the guest picks who to send it to.
+const WHATSAPP_NUMBER = "";
+
+const $ = s => document.querySelector(s);
+const toast = msg => { const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2400); };
+
+/* ===== names, staggered ===== */
+const facts = {
+  "Ahmed Ehab":"is probably rehearsing the slides right now",
+  "Abdallah Ashraf":"has been debugging since sunrise",
+  "Ahmed Morsi":"knows every answer, ask him",
+  "Omar Hossam":"is bringing the confidence",
+  "Mark Morris":"made sure the demo actually works",
+  "Mahmoud Samer":"is counting on your applause"
+};
+TEAM.forEach((n,i)=>{
+  const c=document.createElement("button"); c.className="chip"; c.textContent=n;
+  c.style.animationDelay=(0.6+i*0.15)+"s";
+  c.onclick=e=>{ toast(n.split(" ")[0]+" "+facts[n]+" ✦"); burst(e.clientX,e.clientY,24); };
+  $("#names").appendChild(c);
+});
+
+/* ===== personal greeting (?to=Name or typed) ===== */
+let guest = new URLSearchParams(location.search).get("to") || localStorage.getItem("guestName") || "";
+function setGuest(n){
+  guest = n.trim().slice(0,30);
+  if(!guest) return;
+  localStorage.setItem("guestName",guest);
+  const g=$("#greet"); g.textContent="";
+  g.append("Dear ");
+  const s=document.createElement("span"); s.className="name"; s.textContent=guest; s.title="Change name";
+  s.onclick=()=>{$("#askForm").style.display="flex";$("#nameIn").focus();};
+  g.append(s, ", you are cordially invited");
+  $("#askForm").style.display="none";
+  $("#rsvpQ").textContent = guest + ", can we count on you?";
+}
+if(guest) setGuest(guest);
+$("#askForm").onsubmit=e=>{e.preventDefault(); const v=$("#nameIn").value; if(v.trim()){setGuest(v); const r=$("#greet").getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2,50);} };
+
+/* ===== countdown ===== */
+function tick(){
+  let ms = EVENT.start - Date.now();
+  if(ms<=0){ $("#countdown").innerHTML='<p class="greet">'+(Date.now()<EVENT.end?"It's happening right now! Run to GS_308 🏃":"It happened! Thank you for being part of it 💛")+'</p>'; return; }
+  const p=v=>String(v).padStart(2,"0");
+  $("#cd-d").textContent=p(Math.floor(ms/864e5));
+  $("#cd-h").textContent=p(Math.floor(ms/36e5)%24);
+  $("#cd-m").textContent=p(Math.floor(ms/6e4)%60);
+  $("#cd-s").textContent=p(Math.floor(ms/1e3)%60);
+  setTimeout(tick,1000);
+}
+tick();
+
+/* ===== calendar ===== */
+const utc = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+$("#gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+  + "&text="+encodeURIComponent(EVENT.title)
+  + "&dates="+utc(EVENT.start)+"/"+utc(EVENT.end)
+  + "&details="+encodeURIComponent(EVENT.details+"\n\n"+location.href.split("?")[0])
+  + "&location="+encodeURIComponent(EVENT.where)
+  + "&ctz=Africa/Cairo";
+$("#ics").onclick=()=>{
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//GP1 Invite//EN","CALSCALE:GREGORIAN","BEGIN:VEVENT",
+    "UID:gp1-discussion-20261227@invite","DTSTAMP:"+utc(new Date()),
+    "DTSTART:"+utc(EVENT.start),"DTEND:"+utc(EVENT.end),
+    "SUMMARY:"+EVENT.title,"LOCATION:"+EVENT.where.replace(/,/g,"\\,"),
+    "DESCRIPTION:"+EVENT.details.replace(/,/g,"\\,"),
+    "BEGIN:VALARM","TRIGGER:-PT12H","ACTION:DISPLAY","DESCRIPTION:Graduation discussion tomorrow!","END:VALARM",
+    "BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:Graduation discussion in 1 hour","END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  a.download="graduation-project-1.ics"; a.click();
+  toast("Saved! Reminders set for 12h and 1h before ⏰");
+};
+
+/* ===== share ===== */
+$("#share").onclick=async()=>{
+  const url=location.href.split("?")[0];
+  const data={title:"You're invited!",text:"Come to our Graduation Project 1 discussion: Dec 27, 9:30 AM, Room GS_308 🎓",url};
+  if(navigator.share){ try{await navigator.share(data);}catch(e){} }
+  else { await navigator.clipboard.writeText(data.text+" "+url); toast("Link copied 📋"); }
+};
+
+/* ===== tilt card ===== */
+const card=$("#tilt");
+function tilt(x,y){ card.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg)`; card.style.setProperty("--mx",(50+x*100)+"%"); card.style.setProperty("--my",(50+y*100)+"%"); }
+card.parentElement.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect(); tilt((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5);});
+card.parentElement.addEventListener("pointerleave",()=>tilt(0,0));
+window.addEventListener("deviceorientation",e=>{ if(e.gamma==null)return; tilt(Math.max(-.5,Math.min(.5,e.gamma/60)),Math.max(-.5,Math.min(.5,(e.beta-45)/60))); });
+
+/* ===== RSVP ===== */
+let answer=null, plus=0, vibes=new Set();
+const noBtn=$("#noBtn"); let dodges=0;
+const dodgeLines=["Are you sure? 🥺","Think again…","The team is watching 👀","Okay okay, you can click it now"];
+function dodge(){
+  if(dodges>=3) return;
+  dodges++;
+  noBtn.style.transform=`translate(${(Math.random()-.5)*160}px,${(Math.random()-.5)*50}px)`;
+  noBtn.textContent=dodgeLines[dodges-1];
+  if(dodges===3) setTimeout(()=>{noBtn.style.transform="";noBtn.textContent=dodgeLines[3];},700);
+}
+noBtn.addEventListener("pointerenter",dodge);
+
+document.querySelectorAll(".choices .btn").forEach(b=>b.onclick=e=>{
+  if(b===noBtn && dodges<3){ dodge(); return; }
+  document.querySelectorAll(".choices .btn").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); answer=b.dataset.a;
+  $("#extra").classList.add("show");
+  if(answer==="yes") burst(e.clientX,e.clientY,80);
+  $("#result").textContent = {yes:"Yesss! We'll save you a seat ✦",maybe:"We'll keep our fingers crossed 🤞",no:"We'll miss you! Leave us a wish below 💛"}[answer];
+});
+$("#plus").onclick=()=>{ if(plus<5){plus++; $("#plus1").textContent=plus;} else toast("Room GS_308 isn't that big 😅"); };
+$("#minus").onclick=()=>{ if(plus>0){plus--; $("#plus1").textContent=plus;} };
+$("#vibes").querySelectorAll("button").forEach(v=>v.onclick=()=>{ v.classList.toggle("on"); v.classList.contains("on")?vibes.add(v.textContent):vibes.delete(v.textContent); });
+
+function addWish(w){ const d=document.createElement("div"); d.className="wish"; d.textContent="“"+w.text+"” — "+w.who; $("#wall").prepend(d); }
+JSON.parse(localStorage.getItem("wishes")||"[]").forEach(addWish);
+
+$("#send").onclick=e=>{
+  if(!guest){ const n=prompt("What's your name?"); if(!n) return; setGuest(n); }
+  const wish=$("#wishIn").value.trim();
+  const label={yes:"✅ I'm coming!",maybe:"🤞 Maybe",no:"❌ Can't make it"}[answer];
+  let msg=`🎓 RSVP: Graduation Project 1 Discussion\n\nName: ${guest}\nAnswer: ${label}`;
+  if(answer!=="no" && plus) msg+=`\nBringing: +${plus}`;
+  if(vibes.size) msg+=`\nRole: ${[...vibes].join(", ")}`;
+  if(wish) msg+=`\nMessage: ${wish}`;
+  if(wish){ const w={who:guest,text:wish}; const all=JSON.parse(localStorage.getItem("wishes")||"[]"); all.unshift(w); localStorage.setItem("wishes",JSON.stringify(all.slice(0,20))); addWish(w); }
+  burst(e.clientX,e.clientY,120);
+  $("#result").textContent = answer==="no" ? "Thanks for letting us know 💛" : "See you on the 27th, "+guest+"! 🎓";
+  setTimeout(()=>window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank"),600);
+};
+
+/* ===== reveal on scroll ===== */
+const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);} }),{threshold:.15});
+document.querySelectorAll(".reveal").forEach((el,i)=>{ el.style.transitionDelay=(i%4)*0.08+"s"; io.observe(el); });
+
+/* ===== gold dust sky + confetti ===== */
+const cv=$("#sky"), cx=cv.getContext("2d"); let W,H,dpr=Math.min(2,devicePixelRatio||1);
+function size(){ W=cv.width=innerWidth*dpr; H=cv.height=innerHeight*dpr; cv.style.width=innerWidth+"px"; cv.style.height=innerHeight+"px"; }
+size(); addEventListener("resize",size);
+const dust=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,s:Math.random()*.00025+.00005,p:Math.random()*6.28}));
+let parts=[];
+const COLORS=["#f3d98b","#d4af5a","#fff3c4","#a8823a","#ffffff"];
+function burst(x,y,n){
+  for(let i=0;i<n;i++){ const a=Math.random()*6.28, v=Math.random()*9+3;
+    parts.push({x:x*dpr,y:y*dpr,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,life:1,rot:Math.random()*6,vr:(Math.random()-.5)*.3,w:Math.random()*6+4,c:COLORS[i%COLORS.length],cap:Math.random()<.12}); }
+}
+addEventListener("pointermove",e=>{ if(Math.random()<.35) parts.push({x:e.clientX*dpr,y:e.clientY*dpr,vx:(Math.random()-.5)*1.5,vy:Math.random()*1.5,life:.7,rot:0,vr:0,w:2.5,c:"#f3d98b",spark:true}); });
+function frame(t){
+  cx.clearRect(0,0,W,H);
+  for(const d of dust){ d.y-=d.s; if(d.y<0)d.y=1; const a=.35+.35*Math.sin(t/900+d.p);
+    cx.globalAlpha=a; cx.fillStyle="#f3d98b"; cx.beginPath(); cx.arc(d.x*W,d.y*H,d.r*dpr,0,6.28); cx.fill(); }
+  parts=parts.filter(p=>p.life>0);
+  for(const p of parts){
+    p.x+=p.vx*dpr; p.y+=p.vy*dpr; p.vy+=p.spark?.02:.25; p.vx*=.98; p.rot+=p.vr; p.life-=p.spark?.03:.008;
+    cx.globalAlpha=Math.max(0,p.life); cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot);
+    if(p.spark){ cx.fillStyle=p.c; cx.beginPath(); cx.arc(0,0,p.w*dpr*p.life,0,6.28); cx.fill(); }
+    else if(p.cap){ cx.font=(16*dpr)+"px serif"; cx.fillText("🎓",-8*dpr,8*dpr); }
+    else { cx.fillStyle=p.c; cx.fillRect(-p.w*dpr/2,-p.w*dpr/4,p.w*dpr,p.w*dpr/2); }
+    cx.restore();
+  }
+  cx.globalAlpha=1; requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
